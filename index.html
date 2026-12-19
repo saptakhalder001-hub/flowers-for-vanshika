@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Love Bouquet 🎄</title>
+<title>Christmas Love Bouquet ❤️</title>
 
 <style>
 * {
@@ -36,6 +36,7 @@ canvas {
   justify-content: space-between;
   padding: 35px 15px 25px;
   text-align: center;
+  transition: opacity 1s;
 }
 
 .heading {
@@ -56,14 +57,12 @@ canvas {
 
 .controls {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
   pointer-events: auto;
 }
 
 button {
-  padding: 12px 23px;
+  padding: 12px 25px;
   border: 1px solid #ff9aaf;
   border-radius: 30px;
   background: rgba(120, 15, 49, .75);
@@ -80,13 +79,154 @@ button:hover {
   transform: translateY(-3px);
 }
 
-#dash {
-  background: rgba(20, 100, 75, .8);
-  border-color: #a4f3c0;
-}
-
 @keyframes appear {
   to { opacity: 1; }
+}
+
+/* SECOND PAGE */
+
+#finalPage {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  background:
+    radial-gradient(ellipse at center, #49152e 0%, #1c102c 45%, #060916 100%);
+  transition: opacity 1.5s, visibility 1.5s;
+}
+
+body.show-final #finalPage {
+  opacity: 1;
+  visibility: visible;
+}
+
+body.show-final .ui {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#finalPage::before,
+#finalPage::after {
+  content: "✦  ❄  ✧  ♥  ✧  ❄  ✦";
+  position: absolute;
+  width: 100%;
+  color: #ffcf91;
+  font-size: clamp(18px, 4vw, 30px);
+  letter-spacing: 12px;
+  text-shadow: 0 0 15px #ff6b9a;
+}
+
+#finalPage::before {
+  top: 8%;
+}
+
+#finalPage::after {
+  bottom: 8%;
+}
+
+.final-content {
+  position: relative;
+  z-index: 2;
+  animation: finalAppear 2s ease forwards;
+}
+
+@keyframes finalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.heart {
+  font-size: clamp(55px, 12vw, 90px);
+  filter: drop-shadow(0 0 20px #ff346d);
+  animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+.love-title {
+  font-size: clamp(27px, 7vw, 53px);
+  line-height: 1.4;
+  margin: 22px 0;
+  color: #ffe1e8;
+  text-shadow:
+    0 0 10px #ff477e,
+    0 0 25px #ff477e,
+    0 0 55px #ed2464;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 12px #ff477e; }
+  to { text-shadow: 0 0 35px #ff477e, 0 0 60px #ff174f; }
+}
+
+.love-message {
+  font-size: clamp(14px, 3vw, 19px);
+  color: #f8c9d9;
+  letter-spacing: 2px;
+  line-height: 1.8;
+}
+
+.final-flower {
+  position: absolute;
+  font-size: clamp(25px, 6vw, 48px);
+  animation: floatFlower 5s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px #ff80ae);
+}
+
+.f1 { top: 19%; left: 9%; }
+.f2 { top: 27%; right: 10%; animation-delay: 1s; }
+.f3 { bottom: 23%; left: 12%; animation-delay: 2s; }
+.f4 { bottom: 19%; right: 10%; animation-delay: .5s; }
+
+@keyframes floatFlower {
+  0%,100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-18px) rotate(10deg); }
+}
+
+.final-replay {
+  margin-top: 30px;
+  background: linear-gradient(135deg, #a91448, #ed477c);
+  border-color: #ffc1d5;
+  box-shadow: 0 0 20px #ff477b;
+}
+
+.heart-particle {
+  position: absolute;
+  bottom: -40px;
+  color: #ff789f;
+  font-size: 20px;
+  pointer-events: none;
+  animation: rise 7s linear infinite;
+  opacity: .7;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  15% { opacity: .8; }
+  100% { transform: translateY(-110vh) rotate(300deg); opacity: 0; }
+}
+
+@media(max-width:480px) {
+  .final-flower { font-size: 28px; }
+  .love-message { letter-spacing: 1px; }
 }
 </style>
 </head>
@@ -103,17 +243,47 @@ button:hover {
 
   <div class="controls">
     <button onclick="replay()">↻ Replay</button>
-    <button id="dash" onclick="goDash()" style="display:none">
-      🎄 Continue to Christmas Dash →
+  </div>
+</div>
+
+<!-- BEAUTIFUL SECOND PAGE -->
+
+<div id="finalPage">
+
+  <div class="final-flower f1">🌹</div>
+  <div class="final-flower f2">🌸</div>
+  <div class="final-flower f3">✨</div>
+  <div class="final-flower f4">🌷</div>
+
+  <div class="final-content">
+    <div class="heart">❤️</div>
+
+    <h1 class="love-title">
+      I LOVE YOU<br>
+      MY VANSHIKA ❤️
+    </h1>
+
+    <p class="love-message">
+      You are my most beautiful feeling ✨<br>
+      A little Christmas surprise, made with love.
+    </p>
+
+    <div style="font-size:35px;margin-top:20px">
+      🎄 💗 🎁
+    </div>
+
+    <button class="final-replay" onclick="replay()">
+      ↻ Watch Again
     </button>
   </div>
+
 </div>
 
 <script>
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
-let W, H, scale;
+let W, H;
 let start = performance.now();
 let duration = 19000;
 let finished = false;
@@ -122,10 +292,11 @@ function resize() {
   const dpr = Math.min(devicePixelRatio || 1, 2);
   W = innerWidth;
   H = innerHeight;
+
   canvas.width = W * dpr;
   canvas.height = H * dpr;
+
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  scale = Math.min(W / 600, H / 750);
 }
 
 addEventListener("resize", resize);
@@ -137,42 +308,46 @@ function ease(t) {
 }
 
 function progress(time, a, b) {
-  return ease((time - a) / (b - a));
+  return ease((time-a)/(b-a));
 }
 
 function rand(seed) {
-  let x = Math.sin(seed * 127.1) * 43758.5453;
-  return x - Math.floor(x);
+  let x = Math.sin(seed*127.1)*43758.5453;
+  return x-Math.floor(x);
 }
 
-// Stars
-const stars = Array.from({length:130}, (_,i) => ({
-  x: rand(i+1),
-  y: rand(i+300),
-  r: rand(i+700)*1.5+.3,
-  phase: rand(i+900)*6
+// STARS
+
+const stars = Array.from({length:130},(_,i)=>({
+  x:rand(i+1),
+  y:rand(i+300),
+  r:rand(i+700)*1.5+.3,
+  phase:rand(i+900)*6
 }));
 
-// Falling petals
-let petals = [];
+// FALLING PETALS
+
+let petals=[];
 
 function spawnPetals() {
+  petals=[];
   for(let i=0;i<28;i++) {
     petals.push({
-      x: rand(i+40)*W,
-      y: rand(i+80)*H,
-      size: 2+rand(i+120)*4,
-      speed: .4+rand(i+160)*1.3,
-      drift: rand(i+200)*2-1,
-      rotation: rand(i+230)*6,
-      color: ["#ff5579","#ff9bb3","#e6c7d5"][i%3]
+      x:rand(i+40)*W,
+      y:rand(i+80)*H,
+      size:2+rand(i+120)*4,
+      speed:.4+rand(i+160)*1.3,
+      drift:rand(i+200)*2-1,
+      rotation:rand(i+230)*6,
+      color:["#ff5579","#ff9bb3","#e6c7d5"][i%3]
     });
   }
 }
+
 spawnPetals();
 
 function drawBackground(t) {
-  let gradient = ctx.createLinearGradient(0,0,0,H);
+  let gradient=ctx.createLinearGradient(0,0,0,H);
   gradient.addColorStop(0,"#050817");
   gradient.addColorStop(.6,"#10132c");
   gradient.addColorStop(1,"#28132b");
@@ -180,7 +355,7 @@ function drawBackground(t) {
   ctx.fillStyle=gradient;
   ctx.fillRect(0,0,W,H);
 
-  stars.forEach(s => {
+  stars.forEach(s=>{
     let alpha=.3+Math.sin(t*.002+s.phase)*.35;
     ctx.globalAlpha=alpha;
     ctx.fillStyle="#fff1d0";
@@ -188,9 +363,9 @@ function drawBackground(t) {
     ctx.arc(s.x*W,s.y*H,s.r,0,Math.PI*2);
     ctx.fill();
   });
+
   ctx.globalAlpha=1;
 
-  // Moon
   ctx.save();
   ctx.shadowBlur=35;
   ctx.shadowColor="#fff0ca";
@@ -222,7 +397,6 @@ function drawLeaf(x,y,angle,length,color,alpha=1) {
   ctx.stroke();
 
   ctx.restore();
-  ctx.globalAlpha=1;
 }
 
 function drawPine(x,y,angle,length,alpha) {
@@ -244,7 +418,6 @@ function drawPine(x,y,angle,length,alpha) {
   }
 
   ctx.restore();
-  ctx.globalAlpha=1;
 }
 
 function drawRose(x,y,size,color,t,alpha) {
@@ -253,11 +426,9 @@ function drawRose(x,y,size,color,t,alpha) {
   ctx.scale(size,size);
   ctx.globalAlpha=alpha;
 
-  // Soft glow
   ctx.shadowBlur=15;
   ctx.shadowColor=color;
 
-  // Outer petals
   for(let i=0;i<9;i++) {
     ctx.save();
     ctx.rotate(i*Math.PI*2/9);
@@ -268,7 +439,6 @@ function drawRose(x,y,size,color,t,alpha) {
     ctx.restore();
   }
 
-  // Inner spiral
   for(let i=0;i<6;i++) {
     ctx.save();
     ctx.rotate(i*1.05);
@@ -302,6 +472,7 @@ function drawLily(x,y,size,color,t,alpha) {
     ctx.save();
     ctx.rotate(i*Math.PI/3);
     ctx.fillStyle=i%2===0?color:"#ffb3c9";
+
     ctx.beginPath();
     ctx.moveTo(0,0);
     ctx.bezierCurveTo(-10,-10,-13,-28,0,-39);
@@ -314,10 +485,12 @@ function drawLily(x,y,size,color,t,alpha) {
     ctx.moveTo(0,0);
     ctx.lineTo(0,-33);
     ctx.stroke();
+
     ctx.restore();
   }
 
   ctx.shadowBlur=0;
+
   for(let i=0;i<5;i++) {
     ctx.fillStyle="#f9d77d";
     ctx.beginPath();
@@ -348,8 +521,6 @@ function drawBow(x,y,s,alpha) {
 
   ctx.shadowBlur=12;
   ctx.shadowColor="#ff3355";
-
-  // Bow loops
   ctx.fillStyle="#c91839";
 
   ctx.beginPath();
@@ -369,8 +540,8 @@ function drawBow(x,y,s,alpha) {
   ctx.arc(0,0,8,0,Math.PI*2);
   ctx.fill();
 
-  // Ribbon tails
   ctx.fillStyle="#b90d31";
+
   ctx.beginPath();
   ctx.moveTo(-5,4);
   ctx.lineTo(-23,43);
@@ -432,7 +603,6 @@ function drawWrap(x,y,s,alpha) {
   ctx.scale(s,s);
   ctx.globalAlpha=alpha;
 
-  // Wrapping paper
   ctx.fillStyle="#eee3cb";
   ctx.beginPath();
   ctx.moveTo(-95,-5);
@@ -449,7 +619,6 @@ function drawWrap(x,y,s,alpha) {
   ctx.lineWidth=2;
   ctx.stroke();
 
-  // Red paper accents
   ctx.strokeStyle="#c94c55";
   ctx.lineWidth=3;
   ctx.beginPath();
@@ -464,6 +633,7 @@ function drawWrap(x,y,s,alpha) {
 
 function sparkle(x,y,t,alpha) {
   let size=2+Math.sin(t*.006+x)*2;
+
   ctx.save();
   ctx.globalAlpha=alpha*(.5+.5*Math.sin(t*.004+x));
   ctx.fillStyle="#ffe8a6";
@@ -481,14 +651,15 @@ function sparkle(x,y,t,alpha) {
   ctx.lineTo(x-size*.4,y-size*.4);
   ctx.closePath();
   ctx.fill();
+
   ctx.restore();
 }
 
 function drawPetals(t) {
-  petals.forEach(p => {
-    p.y += p.speed;
-    p.x += Math.sin(t*.001+p.rotation)*.5+p.drift*.25;
-    p.rotation += .012;
+  petals.forEach(p=>{
+    p.y+=p.speed;
+    p.x+=Math.sin(t*.001+p.rotation)*.5+p.drift*.25;
+    p.rotation+=.012;
 
     if(p.y>H+10) {
       p.y=-10;
@@ -500,12 +671,16 @@ function drawPetals(t) {
     ctx.rotate(p.rotation);
     ctx.globalAlpha=.6;
     ctx.fillStyle=p.color;
+
     ctx.beginPath();
     ctx.ellipse(0,0,p.size,p.size*1.7,0,0,Math.PI*2);
     ctx.fill();
+
     ctx.restore();
   });
 }
+
+// BOUQUET ANIMATION
 
 function drawBouquet(t) {
   let cx=W/2;
@@ -516,89 +691,133 @@ function drawBouquet(t) {
   ctx.translate(cx,base);
   ctx.scale(unit,unit);
 
-  // Timeline
   const wrap=progress(t,15000,17500);
   const foliage=progress(t,2500,8000);
-  const flowers=progress(t,6000,13500);
   const bow=progress(t,15500,18000);
 
-  // Stems
+  // Seven stems, including two new flowers
   const positions=[
-    [-100,-230],[-55,-280],[0,-320],[60,-280],[110,-230],
-    [-130,-180],[130,-180]
+    [-100,-230],[-55,-280],[0,-320],[60,-280],
+    [110,-230],[-130,-180],[130,-180],
+    [-165,-210],[165,-210]
   ];
 
-  positions.forEach((p,i)=>{
+  positions.forEach(p=>{
     let a=foliage;
     drawStem(0,20,p[0]*a,p[1]*a,a);
   });
 
   // Evergreen branches
   const branches=[
-    [-135,-170,-.65,100],[-115,-235,-.3,100],
-    [-55,-280,-1.2,95],[40,-295,-1.9,95],
-    [110,-235,-2.5,105],[140,-170,-2.8,90],
-    [-80,-140,-.8,80],[90,-150,-2.2,90]
+    [-135,-170,-.65,100],
+    [-115,-235,-.3,100],
+    [-55,-280,-1.2,95],
+    [40,-295,-1.9,95],
+    [110,-235,-2.5,105],
+    [140,-170,-2.8,90],
+    [-80,-140,-.8,80],
+    [90,-150,-2.2,90],
+    [-165,-155,-.45,85],
+    [165,-155,-2.7,85]
   ];
 
-  branches.forEach((b,i)=>{
-    drawPine(b[0]*foliage,b[1]*foliage,b[2],b[3]*foliage,foliage);
+  branches.forEach(b=>{
+    drawPine(
+      b[0]*foliage,
+      b[1]*foliage,
+      b[2],
+      b[3]*foliage,
+      foliage
+    );
   });
 
-  // Extra leaves
-  for(let i=0;i<12;i++) {
+  // Extra foliage
+  for(let i=0;i<16;i++) {
     let a=foliage;
-    let x=(rand(i+12)-.5)*260*a;
+    let x=(rand(i+12)-.5)*310*a;
     let y=-100-rand(i+30)*180*a;
     drawLeaf(x,y,rand(i+50)*6,30,"#34764c",a);
   }
 
-  // Flowers
+  // NINE FLOWERS
   const flowerData=[
-    [-105,-240,.9,"rose","#c92542",0],
-    [-55,-300,.85,"rose","#f2d9bc",1],
-    [0,-345,1.05,"lily","#e45c92",2],
-    [72,-295,.95,"rose","#c92542",3],
-    [118,-235,.9,"lily","#bd3d86",4],
-    [-5,-250,.8,"rose","#f0d7b8",5]
+    [-105,-240,.9,"rose","#c92542"],
+    [-55,-300,.85,"rose","#f2d9bc"],
+    [0,-345,1.05,"lily","#e45c92"],
+    [72,-295,.95,"rose","#c92542"],
+    [118,-235,.9,"lily","#bd3d86"],
+    [-5,-250,.8,"rose","#f0d7b8"],
+
+    // TWO NEW FLOWERS
+    [-160,-215,.82,"rose","#f2d9bc"],
+    [160,-215,.85,"lily","#d63391"],
+    [48,-205,.72,"rose","#c92542"]
   ];
 
   flowerData.forEach((f,i)=>{
-    const p=progress(t,6500+i*550,10000+i*550);
+    const p=progress(t,6000+i*430,9800+i*430);
+
     let x=f[0]*p;
     let y=f[1]*p;
 
-    if(f[3]==="rose")
+    if(f[3]==="rose") {
       drawRose(x,y,f[2]*p,f[4],t,p);
-    else
+    } else {
       drawLily(x,y,f[2]*p,f[4],t,p);
+    }
   });
 
   // Wrapping paper
   drawWrap(0,0,wrap,wrap);
 
-  // Ribbon
-  drawBow(0,40+wrap*0,1,bow);
+  // Red bow
+  drawBow(0,40,1,bow);
 
-  // Gift tag
+  // Hanging tag
   drawTag(64,48,1,bow);
 
   ctx.restore();
 
-  // Floating sparkles
-  for(let i=0;i<30;i++) {
-    let x=cx+(rand(i+100)*300-150)*unit;
+  // Sparkles
+  for(let i=0;i<35;i++) {
+    let x=cx+(rand(i+100)*340-170)*unit;
     let y=H*.5+(rand(i+200)*220-110)*unit;
     sparkle(x,y,t,foliage*.8);
   }
 }
 
+// FINAL PAGE HEART PARTICLES
+
+function createHeartParticles() {
+  const page=document.getElementById("finalPage");
+
+  for(let i=0;i<22;i++) {
+    const heart=document.createElement("div");
+    heart.className="heart-particle";
+    heart.textContent=["♥","♡","✨"][i%3];
+    heart.style.left=(Math.random()*100)+"%";
+    heart.style.animationDelay=(Math.random()*7)+"s";
+    heart.style.animationDuration=(5+Math.random()*5)+"s";
+    page.appendChild(heart);
+  }
+}
+
+createHeartParticles();
+
+// MAIN LOOP
+
 function animate(now) {
   let t=now-start;
-  if(t>duration) {
+
+  if(t>=duration) {
     t=duration;
-    finished=true;
-    document.getElementById("dash").style.display="inline-block";
+
+    if(!finished) {
+      finished=true;
+
+      // Automatically open second page
+      document.body.classList.add("show-final");
+    }
   }
 
   drawBackground(now);
@@ -608,19 +827,21 @@ function animate(now) {
   requestAnimationFrame(animate);
 }
 
+// REPLAY EVERYTHING
+
 function replay() {
   start=performance.now();
   finished=false;
-  document.getElementById("dash").style.display="none";
-}
 
-function goDash() {
-  // Replace this URL with your Christmas Dash game URL.
-  window.location.href="christmas-dash.html";
+  document.body.classList.remove("show-final");
+
+  requestAnimationFrame(()=>{
+    // Reset bouquet animation
+  });
 }
 
 requestAnimationFrame(animate);
-</script>
 
+</script>
 </body>
 </html>
